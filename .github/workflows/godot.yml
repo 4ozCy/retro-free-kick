@@ -1,0 +1,16 @@
+name: Godot sim tests
+on:
+  push:
+    paths: ['godot/**', '.github/workflows/godot.yml']
+  pull_request:
+    paths: ['godot/**']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Godot 4.4.1
+        run: |
+          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
+          unzip -q godot.zip && mv Godot_v4.4.1-stable_linux.x86_64 /usr/local/bin/godot
+      - run: godot/tests/run.sh
